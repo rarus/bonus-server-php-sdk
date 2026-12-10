@@ -42,7 +42,7 @@ final readonly class OrderDto
         public ?string $promo = null,
         public ?string $saleChannelId = null,
         public ?string $id = null, // только при получении
-        public ?bool $paidInAccounting = false,
+        public ?bool $paidInAccounting = null,
         public ?OrderStatus $orderStatus = null,
     ) {
     }
@@ -91,7 +91,7 @@ final readonly class OrderDto
             promo: $data['promo'] ?? null,
             saleChannelId: $data['sale_channel_id'] ?? null,
             id: $data['id'] ?? null,
-            paidInAccounting: $data['paid_in_accounting'] ?? false,
+            paidInAccounting: $data['paid_in_accounting'] ?? null,
             orderStatus: isset($data['status']) ? OrderStatus::from($data['status']) : null,
         );
     }
